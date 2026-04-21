@@ -123,12 +123,13 @@ Only NFRs that apply to **this feature**. Use numbers, not adjectives.
 
 | Category | Requirement |
 |---|---|
-| **Performance** | `<e.g. p95 render < 1s on 4G>` |
-| **Security** | `<e.g. scoped to logged-in user · no cross-account leakage>` |
-| **Reliability** | `<e.g. offline save queues locally · syncs when online · never drops>` |
-| **Accessibility** | `<e.g. WCAG AA · screen-reader labels · colour-independent cues>` |
-| **Scalability** | `<e.g. 10k concurrent users without degradation>` |
-| **Compatibility** | `<e.g. iOS 14+ · Android 9+>` |
+| **Performance** | `<Login latency: < 2s on 5G, < 5s on 3G. Catalog Load: p95 render < 800ms for 50+ items>` |
+| **Security** | `<Authentication: Microsoft SSO (Azure AD) only. Encryption: AES-256 for data at rest (PostgreSQL) and TLS 1.2+ for data in transit>` |
+| **Reliability** | `<Idempotency: Submit button disables in < 50ms to prevent duplicate DB entries. Uptime: 99.9% availability during office hours (8 AM – 6 PM)>` |
+| **Accessibility** | `<WCAG 2.1 Level AA compliance. Touch targets (buttons) minimum size 44x44 pixels for mobile users>` |
+| **Scalability** | `<Support up to 200 concurrent requests during peak morning hours without response degradation > 1s>` |
+| **Compatibility** | `<Mobile: Android 10+, iOS 15+. Desktop: Chrome 90+, Edge 90+, Safari 14+>` |
+| **Session Mgmt** | `<Hard session termination after 10 minutes of inactivity (client and server-side)>` |
 
 > ⚠️ **The sin here is silence.** If you don't name an NFR, it doesn't exist as a requirement.
 
