@@ -1,0 +1,199 @@
+# Feature Spec · `<Feature Name>` · v<0.1>
+
+> **Template** · Feature-level, sprint-sized. Target length: 2–5 pages. A mid-level engineer should be able to read this end-to-end in under 20 minutes and start coding.
+> **How to use:** fill in every section. If a section genuinely doesn't apply, write "N/A — <reason>" rather than deleting it.
+
+---
+
+## § 01 · Metadata
+
+| Field | Value |
+|---|---|
+| **Title** | `<Internal Resource Request Module · Office Ops ·v0.1>` |
+| **Status** | Draft / Review / Approved / Implemented / Archived |
+| **Version** | `0.1` |
+| **Author(s)** | `<Yezer Pelzang>` |
+| **Reviewers** | Dev Lead · Admin Stakeholder · Security Lead · Stakeholder |
+| **Last updated** | `2026-04-21` |
+| **Ticket / epic** | `<OFFICE-001 / LIN-456>` |
+
+## § 02 · TL;DR
+
+We are building a digital requisition portal to replace manual email-based supply requests. Employees get a searchable emoji-field catalog to order items, while Admins get a centralized dashboard to approve requests and manage stock. Ships v1 by [Date].
+
+## § 03 · Problem Statement
+
+User segment: All office employees and Office Admin staff.
+
+Pain: Administrative overload and frequent stock-outs due to a fragmented, manual email-based ordering system.
+
+Scale: High volume of daily email threads; no real-time visibility into current inventory levels.
+
+Evidence: Admin reports show 15% of work time spent tracking "lost" email requests; frequent "out of stock" complaints from staff.
+
+Why now: Transitioning to a data-driven office management model and reducing operational friction.
+
+- **User segment:** `<All office employees and Office Admin staff>`
+- **Pain:** `<Administrative overload and frequent stock-outs due to a fragmented, manual email-based ordering system>`
+- **Scale:** `<High volume of daily email threads; no real-time visibility into current inventory levels>`
+- **Evidence:** `<Admin reports show 15% of work time spent tracking "lost" email requests; frequent "out of stock" complaints from staff>`
+- **Why now:** `<Transitioning to a data-driven office management model and reducing operational friction>`
+
+> ⚠️ **Don't describe the solution here.** "Users need favorites" is wrong. "Users re-type account numbers 36×/year" is right.
+
+## § 04 · Goals & Non-goals
+
+### Goals (measurable)
+- `<100% of office supply requests moved from email to the portal>`
+- `<Zero duplicate orders caused by double-clicking submit buttons>`
+- `<< 2s login time for 95% of users on 5G networks>`
+
+### Non-goals (explicit)
+- Not: `<Vendor procurement (no automated ordering from external suppliers)>`
+- Not: `<Departmental budgeting or cost-center allocation>`
+- Not: `<External delivery tracking (limited to in-office physical items)>`
+
+## § 05 · Users & Personas
+
+Name **2–4 concrete personas**. Real details — location, age, context, constraints.
+
+### Primary — `<Yezer Pelzang>`
+- `<24-year-old Associate Software Engineer based in the Thimphu office. He is tech-savvy, uses Microsoft Teams for everything, and rarely uses a desktop for non-coding tasks · 24 · Thimphu · tech-savvy>`
+- `<A "zero-friction" way to request office supplies (like Pens or Tea) via his phone while walking to the breakroom. He wants the system to "just know" who he is via Microsoft SSO · Waiting a few hours for an admin to click "Approve," as long as he can see the "Pending" status in his Personal History · Having to re-log in constantly and "UI clutter." He hates having to hunt for a "Submit" button—he expects it to be right under his thumb>`
+
+### Secondary — `<Sonam Wangmo (The Admin)>`
+- `<Office Manager responsible for stock levels and procurement. She works primarily on a laptop and manages 50+ requests a week>`
+- `<A clean Audit Trail that automatically reduces stock levels so she doesn't have to update a manual spreadsheet. She needs to ensure employees aren't "hoarding" supplies>`
+
+### Edge — `<Karma (The Field Tech / Low-Connectivity User)>`
+- `<A maintenance technician who is often in the basement or storage areas where the 3G/4G signal is extremely weak>`
+- `<He has a low-end Android device and an unstable connection, He needs the NFR-Performance to hold true—the app must be lightweight enough to load his catalog within 5 seconds even on 3G, and the Double-Submit protection must work if his network lags during a request>`
+
+## § 06 · Functional Requirements
+
+Numbered list. Each is one user-visible behaviour. Format: "As a X, I want Y, so that Z".
+
+- **FR-01** · `<SSO Authentication>` — As a `<Employee>`, I want to `<log in using my Microsoft User ID>`, so that `<I can securely access the portal without remembering a new password>`.
+- **FR-02** · `<Emoji-field Catalog>` — As a `<Employee>`, I want to `<browse a searchable grid of items labeled with emojis (e.g., 📝, 🖊️)>`, so that `<I can visually identify and select resources quickly>`.
+ **FR-03** · `<Quantity Control>` — As a `<Employee>`, I want to `<adjust item counters before adding them to my cart>`, so that `<I can request the exact amount of supplies I need (e.g., 2 pens, 5 notebooks)>`.
+**FR-04** · `<Request Tracking>` — As a `<Employee>`, I want to `<view a personal dashboard of my past requests and their live status>`, so that `<I know exactly when my items are ready for pickup without asking the Admin>`.
+**FR-05** · `<Inventory Management>` — As a `<Admin>`, I want to `<access a dedicated interface to add stock or update inventory levels>`, so that `<the digital catalog always reflects what is physically available>`.
+**FR-06** · `<One-Click Fulfillment>` — As a `<Admin>`, I want to `<click "Approve" on a request to automatically trigger a stock decrement>`, so that `<I don't have to manually update a spreadsheet for every transaction>`.
+**FR-07** · `<Centralized Audit Trail>` — As a `<Admin>`, I want to `<view a master grid of all transactions (Date, User, Items, Status)>`, so that `<I have a clear history of office resource consumption for reporting>`.
+**FR-08** · `<Session Security>` — As a `<System>`, I want to `<automatically log out users after 10 minutes of inactivity>`, so that `<unauthorized users cannot access the portal if a device is left unattended>`.
+
+> If a single FR needs more than a sentence, split it into two.
+
+## § 07 · Acceptance Criteria
+
+Every FR gets 1–3 AC in **Given / When / Then** form. At least one edge case per FR.
+
+### AC-01 · `<Successful Request & Inventory Sync>`
+- **Given** `<precondition>`
+- **When** `<action>`
+- **Then** `<observable outcome with a number>`
+
+### AC-02 · `<edge case label>`
+- **Given** `<edge precondition>`
+- **When** `<action>`
+- **Then** `<outcome>`
+
+### AC-03 · ...
+
+> Each Then must be **specific, observable, testable**. No adjectives ("fast", "easy", "clear") that a QA can't pass or fail.
+
+## § 08 · Non-Functional Requirements
+
+Only NFRs that apply to **this feature**. Use numbers, not adjectives.
+
+| Category | Requirement |
+|---|---|
+| **Performance** | `<e.g. p95 render < 1s on 4G>` |
+| **Security** | `<e.g. scoped to logged-in user · no cross-account leakage>` |
+| **Reliability** | `<e.g. offline save queues locally · syncs when online · never drops>` |
+| **Accessibility** | `<e.g. WCAG AA · screen-reader labels · colour-independent cues>` |
+| **Scalability** | `<e.g. 10k concurrent users without degradation>` |
+| **Compatibility** | `<e.g. iOS 14+ · Android 9+>` |
+
+> ⚠️ **The sin here is silence.** If you don't name an NFR, it doesn't exist as a requirement.
+
+## § 09 · UX & UI
+
+- **Entry point:** `<where user first sees this>`
+- **Primary screen:** `<main UI surface>`
+- **Secondary flows:** `<list>`
+- **States to cover:** empty · populated · loading · error · offline · disabled
+- **Design file:** `<Figma link · frame name>`
+
+> Every state you forget becomes a bug in QA.
+
+## § 10 · Data Model
+
+Sketch new or changed entities. Field name · type · constraints · relationships.
+
+```
+EntityName {
+  id:          uuid (pk)
+  userId:      fk → users.id
+  someField:   string (optional, max 30)
+  createdAt:   timestamp
+  updatedAt:   timestamp
+}
+```
+
+- **Volume:** `<expected rows / user · total>`
+- **Limits:** `<max per user · enforced at app/db layer>`
+- **Migration:** `<new table / altered table / backfill needed?>`
+
+## § 11 · Dependencies, Risks, Open Questions
+
+### Dependencies
+- `<upstream API / service / team>`
+- `<design handoff>`
+- `<library / SDK>`
+
+### Risks
+- `<what could go wrong · likelihood · mitigation>`
+
+### Open Questions
+- `<unresolved decision>` — Owner: `<name>` — Deadline: `<date>`
+
+## § 12 · Out of Scope (v1)
+
+Explicit "we are NOT doing this" list. Each line potentially prevents a week of rework.
+
+- `<adjacent feature a stakeholder may expect>`
+- `<advanced capability for v2>`
+- `<legacy platform support>`
+- `<bulk / admin / power-user affordances>`
+
+---
+
+## Changelog
+
+- `v0.1` · initial draft · `<author>` · `YYYY-MM-DD`
+- `v0.5` · added NFRs, refined AC · `<author>` · `YYYY-MM-DD`
+- `v1.0` · approved · `YYYY-MM-DD`
+
+---
+
+## Spec Author's Pre-Review Checklist
+
+Tick before marking **Ready for Review**:
+
+- [ ] Metadata block complete (title, status, version, author, reviewers, date, ticket)
+- [ ] TL;DR is 2–3 sentences and stands alone
+- [ ] Problem names whose pain · how big · with evidence (not the solution)
+- [ ] Goals are measurable; non-goals are explicit
+- [ ] 2–4 named personas with concrete details
+- [ ] Functional requirements numbered (FR-01, FR-02…)
+- [ ] Acceptance criteria in Given/When/Then; ≥1 edge per FR
+- [ ] NFRs named in numbers, not adjectives
+- [ ] UX/UI names every state (incl. error, loading, offline)
+- [ ] Data model sketched — entities, fields, volumes, constraints
+- [ ] Dependencies, risks, open questions each listed separately
+- [ ] Out of scope is explicit and specific
+- [ ] A mid-level engineer could start coding after reading this
+- [ ] Reads end-to-end in < 20 minutes
+- [ ] No adjectives a QA can't test ("fast", "intuitive", "user-friendly")
+- [ ] Changelog present
