@@ -89,16 +89,31 @@ Numbered list. Each is one user-visible behaviour. Format: "As a X, I want Y, so
 Every FR gets 1–3 AC in **Given / When / Then** form. At least one edge case per FR.
 
 ### AC-01 · `<Successful Request & Inventory Sync>`
-- **Given** `<precondition>`
-- **When** `<action>`
-- **Then** `<observable outcome with a number>`
+- **Given** `<I am logged in as an Employee and the "Pen" item has a stock level of 50>`
+- **When** `<I increment the counter to 2 and click the "Submit" button on the right side of the screen>`
+- **Then** `<a "Success" message appears, and the Admin's stock for "🖊️ Pen" shows 48 in the PostgreSQL database>`
 
-### AC-02 · `<edge case label>`
-- **Given** `<edge precondition>`
-- **When** `<action>`
-- **Then** `<outcome>`
+### AC-02 · `<Double-Submit Prevention (Edge Case)>`
+- **Given** `<I have a slow 3G connection and have clicked "Submit.">`
+- **When** `<I attempt to click the "Submit" button a second time before the first request finishes>`
+- **Then** `<the button must be disabled immediately (0ms delay), and only 1 request ID should be generated in the Audit Trail>`
 
-### AC-03 · ...
+### AC-03 · `<Session Security Timeout>`
+- **Given** `<my account has been idle (no clicks or typing)">`
+- **When** `<When the timer reaches 10 minutes>`
+- **Then** `<the system must immediately redirect me to the Microsoft SSO login page and clear my local session token>`
+
+### AC-04· `<Admin RBAC Enforcement (Edge Case)>`
+- **Given** `<I am logged in with an "Employee" role token">`
+- **When** `<I manually type the URL /admin/dashboard into my browser>`
+- **Then** `<the system must block the request and display a 403 Forbidden error or redirect me to the Employee view>`
+
+### AC-05 · `<Visual Catalog Rendering>`
+- **Given** `<the database contains items like "Notepad" and "Tea.">`
+- **When** `<the catalog page loads>`
+- **Then** `<every item card must display its assigned emoji (e.g., Pen, Tea) and the login must complete within 2 seconds on a 5G network>`
+
+
 
 > Each Then must be **specific, observable, testable**. No adjectives ("fast", "easy", "clear") that a QA can't pass or fail.
 
