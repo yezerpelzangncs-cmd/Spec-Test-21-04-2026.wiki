@@ -1,86 +1,129 @@
-# Online Portal SE
+Software Requirements Specification (SRS)
+Online Requisition Portal (Office Supply Management System)
+Version: 1.0
+Author: Yezer Pelzang
+Date: 22 April 2026
+Status: Final Draft
+1. Introduction
+1.1 Purpose
 
-## § 02 · TL;DR
-We are building a digital requisition portal to replace manual email-based supply requests. Employees get a searchable emoji-field catalog to order items, while Admins get a centralized dashboard to approve requests and manage stock.
+This document defines the functional and non-functional requirements for the Online Requisition Portal. The system replaces the manual email-based supply request process with a centralized, digital solution.
 
-## § 03 · Problem Statement
-User segment: All office employees and Office Admin staff.
-Pain: Administrative overload and frequent stock-outs due to a fragmented, manual email-based ordering system.
-Scale: High volume of daily email threads; no real-time visibility into current inventory levels.
-Evidence: Admin reports show 15% of work time spent tracking "lost" email requests; frequent "out of stock" complaints from staff.
-Why now: Transitioning to a data-driven office management model and reducing operational friction.
+1.2 Scope
 
-- **User segment:** All office employees and Office Admin staff
-- **Pain:** Administrative overload and frequent stock-outs due to a fragmented, manual email-based ordering system
-- **Scale:** High volume of daily email threads; no real-time visibility into current inventory levels
-- **Evidence:** Admin reports show 15% of work time spent tracking "lost" email requests; frequent "out of stock" complaints from staff
-- **Why now:** Transitioning to a data-driven office management model and reducing operational friction
+The system enables:
 
-## § 04 · Goals & Non-goals
+Employees to request office supplies via a mobile-friendly interface
+Admins to manage inventory and approve requests
+Real-time tracking of stock and request status
 
-### Goals (measurable)
-- 100% of office supply requests moved from email to the portal
-- Zero duplicate orders caused by double-clicking submit buttons
-- < 2s login time for 95% of users on 5G networks
+2. System Overview
 
-### Non-goals (explicit)
-- Not: Vendor procurement (no automated ordering from external suppliers)
-- Not: Departmental budgeting or cost-center allocation
-- Not: External delivery tracking (limited to in-office physical items)
+The system consists of:
 
-## § 05 · Users & Personas
+- Frontend: Mobile-first web application
+- Backend: API services with PostgreSQL database
+- Authentication: Microsoft Azure AD (SSO)
+- Users: Employees and Admins
 
-### Primary — Yezer Pelzang
-- 24-year-old Associate Software Engineer based in the Thimphu office. He is tech-savvy, uses Microsoft Teams for everything, and rarely uses a desktop for non-coding tasks · 24 · Thimphu · tech-savvy
-- A "zero-friction" way to request office supplies (like Pens or Tea) via his phone while walking to the breakroom. He wants the system to "just know" who he is via Microsoft SSO · Waiting a few hours for an admin to click "Approve," as long as he can see the "Pending" status in his Personal History · Having to re-log in constantly and "UI clutter." He hates having to hunt for a "Submit" button—he expects it to be right under his thumb
+3. User Roles
+3.1 Employee
+- Login via Microsoft SSO
+- Browse catalog
+- Submit requests
+- Track request status
 
-### Secondary — Dechen (The Admin)
-- Office Manager responsible for stock levels and procurement. She works primarily on a laptop and manages 50+ requests a week
-- A clean Audit Trail that automatically reduces stock levels so she doesn't have to update a manual spreadsheet. She needs to ensure employees aren't "hoarding" supplies
+3.2 Admin
+- All Employee permissions
+- Manage inventory
+- Approve/fulfill requests
+- View audit logs
 
-### Edge — Karma (The Field Tech / Low-Connectivity User)
-- A maintenance technician who is often in the basement or storage areas where the 3G/4G signal is extremely weak
-- He has a low-end Android device and an unstable connection, He needs the NFR-Performance to hold true—the app must be lightweight enough to load his catalog within 5 seconds even on 3G, and the Double-Submit protection must work if his network lags during a request
+4. Functional Requirements
+- FR-01: SSO Authentication: Users must authenticate using Microsoft Azure AD.
 
-## § 06 · Functional Requirements
+- FR-02: Emoji Catalog: Display items in a grid with emoji labels.
 
-- **FR-01** · SSO Authentication — As a Employee, I want to log in using my Microsoft User ID, so that I can securely access the portal without remembering a new password.
-- **FR-02** · Emoji-field Catalog — As a Employee, I want to browse a searchable grid of items labeled with emojis (e.g., 📝, 🖊️), so that I can visually identify and select resources quickly.
- **FR-03** · Quantity Control — As a Employee, I want to adjust item counters before adding them to my cart, so that I can request the exact amount of supplies I need (e.g., 2 pens, 5 notebooks).
-**FR-04** · Request Tracking — As a Employee, I want to view a personal dashboard of my past requests and their live status, so that I know exactly when my items are ready for pickup without asking the Admin.
-**FR-05** · Inventory Management — As a Admin, I want to access a dedicated interface to add stock or update inventory levels, so that the digital catalog always reflects what is physically available.
-**FR-06** · One-Click Fulfillment — As a Admin, I want to click "Approve" on a request to automatically trigger a stock decrement, so that I don't have to manually update a spreadsheet for every transaction.
-**FR-07** · Centralized Audit Trail — As a Admin, I want to view a master grid of all transactions (Date, User, Items, Status), so that I have a clear history of office resource consumption for reporting.
-**FR-08** · Session Security — As a System, I want to automatically log out users after 10 minutes of inactivity, so that unauthorized users cannot access the portal if a device is left unattended.
+- FR-03: Quantity Control: Users can select quantities (1–10 per item).
 
-## § 07 · Acceptance Criteria
+- FR-04: Request Tracking: Users can view request history and status.
 
-### AC-01 · Successful Request & Inventory Sync
-- **Given** I am logged in as an Employee and the "Pen" item has a stock level of 50
-- **When** I increment the counter to 2 and click the "Submit" button on the right side of the screen
-- **Then** a "Success" message appears, and the Admin's stock for "Pen" shows 48 in the PostgreSQL database
+- FR-05: Inventory Management (Admin): Admins can add/update stock levels.
 
-### AC-02 · Double-Submit Prevention (Edge Case)
-- **Given** I have a slow 3G connection and have clicked "Submit."
-- **When** I attempt to click the "Submit" button a second time before the first request finishes
-- **Then** the button must be disabled immediately (0ms delay), and only 1 request ID should be generated in the Audit Trail
+- FR-06: Approval Workflow: Admins approve requests → stock auto-updates.
 
-### AC-03 · Session Security Timeout
-- **Given** my account has been idle (no clicks or typing)"
-- **When** When the timer reaches 10 minutes
-- **Then** the system must immediately redirect me to the Microsoft SSO login page and clear my local session token
+- FR-07: Audit Trail: System logs all transactions.
 
-### AC-04· Admin RBAC Enforcement (Edge Case)
-- **Given** I am logged in with an "Employee" role token"
-- **When** I manually type the URL /admin/dashboard into my browser
-- **Then** the system must block the request and display a 403 Forbidden error or redirect me to the Employee view
+- FR-08: Session Security: Auto logout after 10 minutes inactivity.
 
-### AC-05 · Visual Catalog Rendering
-- **Given** the database contains items like "Notepad" and "Tea."
-- **When** the catalog page loads
-- **Then** every item card must display its assigned emoji (e.g., Pen, Tea) and the login must complete within 2 seconds on a 5G network
+5. Login & Authentication Process (Detailed Flow)
+ 5.1 Login Entry Point
+- User accesses the portal URL
+- System redirects to Microsoft SSO login page
 
-## § 08 · Non-Functional Requirements
+5.2 Authentication Flow
+- User clicks “Login with Microsoft”
+- Redirect to Azure AD login page
+- User enters credentials (email + password or biometric)
+- Azure AD validates credentials
+- On success:
+- Access Token + ID Token generated
+- User redirected back to portal
+ 
+5.3 Token Handling
+- Tokens stored securely (HTTP-only cookies / secure storage)
+- Token includes:
+- User ID
+- Role (Employee/Admin)
+- Expiry time
+
+ 5.4 Role-Based Access Control (RBAC)
+- System checks role from token:
+- Employee → Catalog view
+- Admin → Admin dashboard
+- Unauthorized access → 403 Forbidden
+
+ 5.5 Session Management
+- Idle timeout: 10 minutes
+- On timeout:
+- Session invalidated (client + server)
+- User redirected to login page
+
+ 5.6 Logout Flow
+- User clicks logout OR timeout triggers logout
+- System:
+- Clears tokens
+- Ends session
+- Redirects to SSO login
+
+ 5.7 Security Measures
+- TLS 1.2+ encryption
+- Token expiration enforced
+- No password stored in system
+- CSRF protection enabled
+
+6. Acceptance Criteria
+ AC-01: Successful Login
+- Given: User has valid Microsoft credentials
+- When: User logs in
+- Then: Redirect to catalog within < 2 seconds
+
+ AC-02: Invalid Login
+- Given: Incorrect credentials
+- When: Login attempt fails
+- Then: Error message shown via Azure AD
+
+AC-03: Session Timeout
+- Given: User inactive for 10 minutes
+- When: Timer expires
+- Then: User redirected to login
+
+ AC-04: RBAC Enforcement
+- Given: Employee role
+- When: Access admin URL
+- Then: 403 error
+
+## § 07 • Non-Functional Requirements
 
 | Category | Requirement |
 |---|---|
@@ -92,97 +135,54 @@ Why now: Transitioning to a data-driven office management model and reducing ope
 | **Compatibility** | Mobile: Android 10+, iOS 15+. Desktop: Chrome 90+, Edge 90+, Safari 14+ |
 | **Session Mgmt.** | Hard session termination after 10 minutes of inactivity (client and server-side) |
 
-## § 09 · UX & UI
+8. Data Model
+- Resource Item
+- id (UUID)
+- name
+- category
+- current stock ≥ 0
+- unit label
+- timestamps
+ 
+ Resource Request
+- id (UUID)
+- user Id
+- item Id
+- quantity (1–10)
+- status (PENDING, APPROVED, FULFILLED)
+- timestamps
 
-- **Entry point:** Microsoft SSO Landing Page
-- **Primary screen:** The Resource Catalog (Grid View)
-- **Secondary flows:** My Request
-- **States to cover:** empty · populated · loading · error · offline · disabled
-- **Design file:** [Figma Link · Office-Request-V1 · Frame: Mobile-Optimized-Layout]
+9. System Workflow
+- Employee Flow
+1. Login
+2. Browse catalog
+3. Select item + quantity
+4. Submit request
+5. View status
 
+Admin Flow
+1. Login
+2. View requests
+3. Approve request
+4. Stock auto-updated
+5. Audit logged
 
-## § 10 · Data Model
+10 Risk & Mitigation 
+- Risk: 
+1. Double Submit 
+2. Stock race condition 
+3. Session hijacking 
 
-```
-ResourceItem {
-  id:            uuid (pk)
-  name:          string (required, max 50) -- e.g. " Pen"
-  category:      string (e.g. "Stationery", "Pantry")
-  current_stock: integer (constraint >= 0)
-  unit_label:    string (e.g. "Piece", "Box")
-  createdAt:     timestamp
-  updatedAt:     timestamp
-}
-```
-ResourceRequest {
-  id:            uuid (pk)
-  userId:        fk → users.id (Microsoft ID)
-  itemId:        fk → ResourceItem.id
-  quantity:      integer (min 1, max 10)
-  status:        enum ('PENDING', 'APPROVED', 'FULFILLED')
-  createdAt:     timestamp
-  updatedAt:     timestamp
-}
-```
+- Mitigation 
+1. Button disable + idempotency 
+2. DB locking (SLECT FOR UPADE)
+3. Auto logout + secure tokens 
 
-- **Volume:** 5-15 / user · 500-1000
-- **Limits:** 10 units per item per request · enforced at app/db layer
-- **Migration:** New Tables: Fresh deployment of ResourceItem and ResourceRequest tables in PostgreSQL/A manual CSV import of the physical office inventory is required to set initial current_stock values before Go-Live
+11. Out of Scope
+- Vendor integration
+- Budget tracking
+- External delivery tracking
+- Offline mode
 
-## § 11 · Dependencies, Risks, Open Questions
-
-### Dependencies
-- Microsoft Graph API (Azure AD) for SSO authentication and retrieving Employee/Admin role metadata
-- Final Figma frames for the "Thumb-Zone" mobile layout, including the right-side button placements for the Item Grid
-- MSAL.js (Microsoft Authentication Library) for frontend SSO integration
-
-### Risks
-- Inventory Race Conditions ·  Medium (at peak morning hours)· Implement PostgreSQL Row-Level Locking (SELECT FOR UPDATE) during the approval flow to ensure stock cannot drop below zero
-### Risks
-- Session Hijacking ·  Low but High Impact (unattended shared office terminals)· Hard enforcement of the 10-minute idle timeout on both the client-side (auto-logout) and server-side (token expiration)
-### Risks
-- Double-Submit Errors ·  High (due to 3G network latency)· Frontend button immediate-disable logic (FR-Reliability) and database-level unique transaction IDs (Idempotency)
-
-### Open Questions
-- Auto-Approval Logic — Owner: Dechen (Admin) — Deadline: 2026-05-01
-- Notification — Owner: Yezer (Project Lead) — Deadline: 2026-04-30
-
-## § 12 · Out of Scope (v1)
-
-Explicit "we are NOT doing this" list. Each line potentially prevents a week of rework.
-
-- Vendor Integration
-- Departmental Budgeting
-- Edit/Delete by User
-- Offline Mode
-
----
-
-## Changelog
-
-- `v0.1` · Initial draft of problem statement and personas · `<Yezer Pelzang>` · `2026-04-04`
-- `v0.5` · Added NFRs (3G/5G speeds), refined AC, and Data Model · `<Yezer Pelzang>` · `2026-04-21`
-- `v1.0` · Finalized SSO logic, risks, and "Thumb-Zone" UI specs · `<Yezer Pelzang>` . `2026-04-22`
-
----
-
-## Spec Author's Pre-Review Checklist
-
-Tick before marking **Ready for Review**:
-
-- [X] Metadata block complete (title, status, version, author, reviewers, date, ticket)
-- [X] TL;DR is 2–3 sentences and stands alone
-- [X] Problem names whose pain · how big · with evidence (not the solution)
-- [X] Goals are measurable; non-goals are explicit
-- [X] 2–4 named personas with concrete details
-- [X] Functional requirements numbered (FR-01, FR-02…)
-- [X] Acceptance criteria in Given/When/Then; ≥1 edge per FR
-- [X] NFRs named in numbers, not adjectives
-- [X] UX/UI names every state (incl. error, loading, offline)
-- [X] Data model sketched — entities, fields, volumes, constraints
-- [X] Dependencies, risks, open questions each listed separately
-- [X] Out of scope is explicit and specific
-- [X] A mid-level engineer could start coding after reading this
-- [X] Reads end-to-end in < 20 minutes
-- [X] No adjectives a QA can't test ("fast", "intuitive", "user-friendly")
-- [X] Changelog present
+12. Conclusion
+This system delivers a secure, scalable, and efficient solution for office supply management. By integrating Microsoft SSO and automating inventory workflows, it significantly reduces administrative overhead and eliminates manual inefficiencies.
