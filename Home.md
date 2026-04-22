@@ -148,48 +148,65 @@ Only NFRs that apply to **this feature**. Use numbers, not adjectives.
 Sketch new or changed entities. Field name · type · constraints · relationships.
 
 ```
-EntityName {
-  id:          uuid (pk)
-  userId:      fk → users.id
-  someField:   string (optional, max 30)
-  createdAt:   timestamp
-  updatedAt:   timestamp
+ResourceItem {
+  id:            uuid (pk)
+  name:          string (required, max 50) -- e.g. " Pen"
+  category:      string (e.g. "Stationery", "Pantry")
+  current_stock: integer (constraint >= 0)
+  unit_label:    string (e.g. "Piece", "Box")
+  createdAt:     timestamp
+  updatedAt:     timestamp
+}
+```
+ResourceRequest {
+  id:            uuid (pk)
+  userId:        fk → users.id (Microsoft ID)
+  itemId:        fk → ResourceItem.id
+  quantity:      integer (min 1, max 10)
+  status:        enum ('PENDING', 'APPROVED', 'FULFILLED')
+  createdAt:     timestamp
+  updatedAt:     timestamp
 }
 ```
 
-- **Volume:** `<expected rows / user · total>`
-- **Limits:** `<max per user · enforced at app/db layer>`
-- **Migration:** `<new table / altered table / backfill needed?>`
+- **Volume:** `<5-15 / user · 500-1000>`
+- **Limits:** `<10 units per item per request · enforced at app/db layer>`
+- **Migration:** `<New Tables: Fresh deployment of ResourceItem and ResourceRequest tables in PostgreSQL/A manual CSV import of the physical office inventory is required to set initial current_stock values before Go-Live>`
 
 ## § 11 · Dependencies, Risks, Open Questions
 
 ### Dependencies
-- `<upstream API / service / team>`
-- `<design handoff>`
-- `<library / SDK>`
+- `<Microsoft Graph API (Azure AD) for SSO authentication and retrieving Employee/Admin role metadata>`
+- `<Final Figma frames for the "Thumb-Zone" mobile layout, including the right-side button placements for the Item Grid>`
+- `<MSAL.js (Microsoft Authentication Library) for frontend SSO integration>`
 
 ### Risks
-- `<what could go wrong · likelihood · mitigation>`
+- `<Inventory Race Conditions ·  Medium (at peak morning hours)· Implement PostgreSQL Row-Level Locking (SELECT FOR UPDATE) during the approval flow to ensure stock cannot drop below zero>`
+### Risks
+- `<Session Hijacking ·  Low but High Impact (unattended shared office terminals)· Hard enforcement of the 10-minute idle timeout on both the client-side (auto-logout) and server-side (token expiration)>`
+### Risks
+- `<Double-Submit Errors ·  High (due to 3G network latency)· Frontend button immediate-disable logic (FR-Reliability) and database-level unique transaction IDs (Idempotency)>`
 
 ### Open Questions
-- `<unresolved decision>` — Owner: `<name>` — Deadline: `<date>`
+- `<Auto-Approval Logic>` — Owner: `<Dechen (Admin)>` — Deadline: `<2026-05-01>`
+- `<Notification>` — Owner: `<Yezer (Project Lead)>` — Deadline: `<2026-04-30>`
 
 ## § 12 · Out of Scope (v1)
 
 Explicit "we are NOT doing this" list. Each line potentially prevents a week of rework.
 
-- `<adjacent feature a stakeholder may expect>`
-- `<advanced capability for v2>`
-- `<legacy platform support>`
-- `<bulk / admin / power-user affordances>`
+- `<Vendor Integration>`
+- `<Departmental Budgeting>`
+- `<Edit/Delete by User>`
+- `<Offline Mode>`
 
 ---
 
 ## Changelog
 
-- `v0.1` · initial draft · `<author>` · `YYYY-MM-DD`
-- `v0.5` · added NFRs, refined AC · `<author>` · `YYYY-MM-DD`
-- `v1.0` · approved · `YYYY-MM-DD`
+- `v0.1` · Initial draft of problem statement and personas · `<Yezer Pelzang>` · `2026-04-04`
+- `v0.5` · Added NFRs (3G/5G speeds), refined AC, and Data Model · `<Yezer Pelzang>` · `2026-04-21`
+- `v1.0` · Finalized SSO logic, risks, and "Thumb-Zone" UI specs · `<Yezer Pelzang>` . `2026-04-22`
 
 ---
 
@@ -197,19 +214,19 @@ Explicit "we are NOT doing this" list. Each line potentially prevents a week of 
 
 Tick before marking **Ready for Review**:
 
-- [ ] Metadata block complete (title, status, version, author, reviewers, date, ticket)
-- [ ] TL;DR is 2–3 sentences and stands alone
-- [ ] Problem names whose pain · how big · with evidence (not the solution)
-- [ ] Goals are measurable; non-goals are explicit
-- [ ] 2–4 named personas with concrete details
-- [ ] Functional requirements numbered (FR-01, FR-02…)
-- [ ] Acceptance criteria in Given/When/Then; ≥1 edge per FR
-- [ ] NFRs named in numbers, not adjectives
-- [ ] UX/UI names every state (incl. error, loading, offline)
-- [ ] Data model sketched — entities, fields, volumes, constraints
-- [ ] Dependencies, risks, open questions each listed separately
-- [ ] Out of scope is explicit and specific
-- [ ] A mid-level engineer could start coding after reading this
-- [ ] Reads end-to-end in < 20 minutes
-- [ ] No adjectives a QA can't test ("fast", "intuitive", "user-friendly")
-- [ ] Changelog present
+- [X] Metadata block complete (title, status, version, author, reviewers, date, ticket)
+- [X] TL;DR is 2–3 sentences and stands alone
+- [X] Problem names whose pain · how big · with evidence (not the solution)
+- [X] Goals are measurable; non-goals are explicit
+- [X] 2–4 named personas with concrete details
+- [X] Functional requirements numbered (FR-01, FR-02…)
+- [X] Acceptance criteria in Given/When/Then; ≥1 edge per FR
+- [X] NFRs named in numbers, not adjectives
+- [X] UX/UI names every state (incl. error, loading, offline)
+- [X] Data model sketched — entities, fields, volumes, constraints
+- [X] Dependencies, risks, open questions each listed separately
+- [X] Out of scope is explicit and specific
+- [X] A mid-level engineer could start coding after reading this
+- [X] Reads end-to-end in < 20 minutes
+- [X] No adjectives a QA can't test ("fast", "intuitive", "user-friendly")
+- [X] Changelog present
