@@ -135,11 +135,11 @@ Only NFRs that apply to **this feature**. Use numbers, not adjectives.
 
 ## § 09 · UX & UI
 
-- **Entry point:** `<where user first sees this>`
-- **Primary screen:** `<main UI surface>`
-- **Secondary flows:** `<list>`
+- **Entry point:** `<Microsoft SSO Landing Page>`
+- **Primary screen:** `<The Resource Catalog (Grid View)>`
+- **Secondary flows:** `<My Request>`
 - **States to cover:** empty · populated · loading · error · offline · disabled
-- **Design file:** `<Figma link · frame name>`
+- **Design file:** `<[Figma Link · Office-Request-V1 · Frame: Mobile-Optimized-Layout]>`
 
 > Every state you forget becomes a bug in QA.
 
