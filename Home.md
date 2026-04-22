@@ -1,23 +1,19 @@
-Software Requirements Specification (SRS)
-Online Requisition Portal (Office Supply Management System)
-Version: 1.0
-Author: Yezer Pelzang
-Date: 22 April 2026
-Status: Final Draft
-1. Introduction
-1.1 Purpose
+
+# Online Requisition Portal (Office Supply Management System)
+
+# 1. Introduction
+- 1.1 Purpose
 
 This document defines the functional and non-functional requirements for the Online Requisition Portal. The system replaces the manual email-based supply request process with a centralized, digital solution.
 
-1.2 Scope
+# 1.2 Scope
 
 The system enables:
+- Employees to request office supplies via a mobile-friendly interface
+- Admins to manage inventory and approve requests
+- Real-time tracking of stock and request status
 
-Employees to request office supplies via a mobile-friendly interface
-Admins to manage inventory and approve requests
-Real-time tracking of stock and request status
-
-2. System Overview
+# 2. System Overview
 
 The system consists of:
 
@@ -26,7 +22,7 @@ The system consists of:
 - Authentication: Microsoft Azure AD (SSO)
 - Users: Employees and Admins
 
-3. User Roles
+# 3. User Roles
 3.1 Employee
 - Login via Microsoft SSO
 - Browse catalog
@@ -39,7 +35,7 @@ The system consists of:
 - Approve/fulfill requests
 - View audit logs
 
-4. Functional Requirements
+# 4. Functional Requirements
 - FR-01: SSO Authentication: Users must authenticate using Microsoft Azure AD.
 
 - FR-02: Emoji Catalog: Display items in a grid with emoji labels.
@@ -56,7 +52,7 @@ The system consists of:
 
 - FR-08: Session Security: Auto logout after 10 minutes inactivity.
 
-5. Login & Authentication Process (Detailed Flow)
+# 5. Login & Authentication Process (Detailed Flow)
  5.1 Login Entry Point
 - User accesses the portal URL
 - System redirects to Microsoft SSO login page
@@ -102,7 +98,7 @@ The system consists of:
 - No password stored in system
 - CSRF protection enabled
 
-6. Acceptance Criteria
+# 6. Acceptance Criteria
  AC-01: Successful Login
 - Given: User has valid Microsoft credentials
 - When: User logs in
@@ -123,7 +119,7 @@ AC-03: Session Timeout
 - When: Access admin URL
 - Then: 403 error
 
-## § 07 • Non-Functional Requirements
+## 07 • Non-Functional Requirements
 
 | Category | Requirement |
 |---|---|
@@ -135,7 +131,7 @@ AC-03: Session Timeout
 | **Compatibility** | Mobile: Android 10+, iOS 15+. Desktop: Chrome 90+, Edge 90+, Safari 14+ |
 | **Session Mgmt.** | Hard session termination after 10 minutes of inactivity (client and server-side) |
 
-8. Data Model
+# 8. Data Model
 - Resource Item
 - id (UUID)
 - name
@@ -152,7 +148,7 @@ AC-03: Session Timeout
 - status (PENDING, APPROVED, FULFILLED)
 - timestamps
 
-9. System Workflow
+# 9. System Workflow
 - Employee Flow
 1. Login
 2. Browse catalog
@@ -167,7 +163,7 @@ Admin Flow
 4. Stock auto-updated
 5. Audit logged
 
-10 Risk & Mitigation 
+# 10 Risk & Mitigation 
 - Risk: 
 1. Double Submit 
 2. Stock race condition 
@@ -178,11 +174,11 @@ Admin Flow
 2. DB locking (SLECT FOR UPADE)
 3. Auto logout + secure tokens 
 
-11. Out of Scope
+# 11. Out of Scope
 - Vendor integration
 - Budget tracking
 - External delivery tracking
 - Offline mode
 
-12. Conclusion
+# 12. Conclusion
 This system delivers a secure, scalable, and efficient solution for office supply management. By integrating Microsoft SSO and automating inventory workflows, it significantly reduces administrative overhead and eliminates manual inefficiencies.
