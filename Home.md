@@ -1,17 +1,12 @@
-
----
-
-## § 01 · Metadata
-
-| Field | Value |
-|---|---|
-| **Title** | `<Internal Resource Request Module · Office Ops ·v0.1>` |
-| **Status** | Draft / Review / Approved / Implemented / Archived |
-| **Version** | `0.1` |
-| **Author(s)** | `<Yezer Pelzang>` |
-| **Reviewers** | Dev Lead · Admin Stakeholder · Security Lead · Stakeholder |
-| **Last updated** | `2026-04-21` |
-| **Ticket / epic** | `<OFFICE-001 / LIN-456>` |
+ 01 · Metadata
+ Field: Value 
+Title: Internal Resource Request Module · Office Ops ·v0.1
+Status: Draft / Review / Approved / Implemented / Archived |
+Version: 0.1
+Author(s): Yezer Pelzang
+Reviewers: Dev Lead · Admin Stakeholder · Security Lead · Stakeholder 
+Last updated: 2026-04-21
+Ticket / epic: OFFICE-001 / LIN-456
 
 ## § 02 · TL;DR
 We are building a digital requisition portal to replace manual email-based supply requests. Employees get a searchable emoji-field catalog to order items, while Admins get a centralized dashboard to approve requests and manage stock.
